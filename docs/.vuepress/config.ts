@@ -1,6 +1,6 @@
 import { defineUserConfig, PageHeader } from 'vuepress'
 import { viteBundler } from "@vuepress/bundler-vite";
-import { themeClassic } from "@vuepress/theme-classic";
+import { defaultTheme } from "@vuepress/theme-default";
 import { path } from '@vuepress/utils'
 
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
@@ -35,31 +35,40 @@ export default defineUserConfig({
     fixedHeaders.forEach(header => fixPageHeader(header))
   },
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ['@vuepress/theme-helper'] } } }),
 
-  theme: themeClassic({
-    logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
-    logoDark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+  theme: defaultTheme({
+    logo: {
+      light: 'https://cdn.sierrasoftworks.com/logos/icon.png',
+      dark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+    },
 
-    repo: "SierraSoftworks/grey",
-    docsRepo: "SierraSoftworks/grey",
-    docsDir: 'docs',
-    navbar: [
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks/grey" },
+    ],
+
+    editLink: {
+      pattern: "https://github.com/SierraSoftworks/grey/edit/main/docs/:path",
+      text: "Edit this page on GitHub",
+    },
+
+    nav: [
       {
         text: "Getting Started",
         link: "/guide/",
       },
       {
         text: "Targets",
-        link: "/targets/",
-        children: [
-          '/targets/README.md',
-          '/targets/dns.md',
-          '/targets/grpc.md',
-          '/targets/http.md',
-          '/targets/script.md',
-          '/targets/tcp.md',
-          '/targets/tls_cert.md',
+        items: [
+          { link: '/targets/README.md' },
+          { link: '/targets/dns.md' },
+          { link: '/targets/grpc.md' },
+          { link: '/targets/http.md' },
+          { link: '/targets/script.md' },
+          { link: '/targets/tcp.md' },
+          { link: '/targets/tls_cert.md' },
         ]
       },
       {
@@ -68,11 +77,10 @@ export default defineUserConfig({
       },
       {
         text: "User Interface",
-        link: "/ui/",
-        children: [
-          '/ui/README.md',
-          '/ui/links.md',
-          '/ui/incidents.md',
+        items: [
+          { link: '/ui/README.md' },
+          { link: '/ui/links.md' },
+          { link: '/ui/incidents.md' },
         ]
       },
       {
@@ -91,45 +99,45 @@ export default defineUserConfig({
       '/guide/': [
         {
           text: "Getting Started",
-          children: [
-            '/guide/README.md',
-            `/guide/configuration.md`,
-            '/guide/clustering.md',
-            '/guide/crons.md',
-            '/guide/webhooks.md',
-            '/guide/telemetry.md',
-            '/guide/azure-msi.md',
+          items: [
+            { link: '/guide/README.md' },
+            { link: `/guide/configuration.md` },
+            { link: '/guide/clustering.md' },
+            { link: '/guide/crons.md' },
+            { link: '/guide/webhooks.md' },
+            { link: '/guide/telemetry.md' },
+            { link: '/guide/azure-msi.md' },
           ]
         }
       ],
       '/targets/': [
         {
           text: "Targets",
-          children: [
-            '/targets/README.md',
-            '/targets/dns.md',
-            '/targets/grpc.md',
-            '/targets/http.md',
-            '/targets/script.md',
-            '/targets/tcp.md',
+          items: [
+            { link: '/targets/README.md' },
+            { link: '/targets/dns.md' },
+            { link: '/targets/grpc.md' },
+            { link: '/targets/http.md' },
+            { link: '/targets/script.md' },
+            { link: '/targets/tcp.md' },
           ]
         }
       ],
       '/checks/': [
         {
           text: "Checks",
-          children: [
-            '/checks/README.md',
+          items: [
+            { link: '/checks/README.md' },
           ]
         }
       ],
       '/ui/': [
         {
           text: "User Interface",
-          children: [
-            '/ui/README.md',
-            '/ui/links.md',
-            '/ui/incidents.md',
+          items: [
+            { link: '/ui/README.md' },
+            { link: '/ui/links.md' },
+            { link: '/ui/incidents.md' },
           ]
         }
       ]

@@ -1,12 +1,16 @@
 ---
-home: true
+type: home
 
-actions:
-    - text: Get Started
-      link: /guide/
-    - text: Download
-      link: https://github.com/SierraSoftworks/grey/releases
-      type: secondary
+hero:
+    name: Grey
+    tagline: Best in class health probing for all of your production endpoints.
+    actions:
+        - theme: brand
+          text: Get Started
+          link: /guide/
+        - theme: alt
+          text: Download
+          link: https://github.com/SierraSoftworks/grey/releases
 
 features:
     - title: Lightweight
