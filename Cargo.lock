@@ -5513,9 +5513,9 @@ dependencies = [
 
 [[package]]
 name = "tonic"
-version = "0.14.10"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4afa42e3e9b8699a6306ba7dc44fb6f276300b0e1ea1a53f6e7a1571575c7673"
+checksum = "1dfb7aff91a5e87d127cd57d64b28c318ecce73f8c494cdfa3dede165eaa5064"
 dependencies = [
  "async-trait",
  "axum",
@@ -5669,7 +5669,7 @@ dependencies = [
 [[package]]
 name = "tracing-batteries"
 version = "0.1.0"
-source = "git+https://github.com/sierrasoftworks/tracing-batteries-rs.git#974968a7b9e90d3f78e266949d3d85b24d7e9b62"
+source = "git+https://github.com/sierrasoftworks/tracing-batteries-rs.git#963c088b217be319be8874f88eb78f8630707121"
 dependencies = [
  "chrono",
  "hex",
