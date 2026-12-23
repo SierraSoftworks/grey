@@ -39,7 +39,7 @@ jobs:
 
   build-ui:
     name: Build User Interface
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out code
@@ -166,17 +166,7 @@ jobs:
             target: aarch64-unknown-linux-gnu
             flags: --features openssl_src
 
-          # Apple macOS builds
-          - arch: amd64
-            run_on: macos-latest
-            os: darwin
-            target: x86_64-apple-darwin
-          - arch: arm64
-            run_on: macos-latest
-            os: darwin
-            target: aarch64-apple-darwin
-
-    steps:
+    steps: &build-app-steps
       - name: install protoc
         uses: SierraSoftworks/setup-protoc@v3.0.3
         with:
@@ -256,6 +246,40 @@ jobs:
             target/${{ matrix.target }}/release/grey.pdb
             target/${{ matrix.target }}/release/grey.dSYM/**
 
+  build-app-macos:
+    name: ${{ matrix.os }}-${{ matrix.arch }}-release
+    runs-on: ${{ matrix.run_on }}
+    # macOS runners are scarce, so Apple builds only run when preparing a release.
+    if: github.event_name == 'release'
+
+    # Keep build permissions read-only for every trigger; release publishing
+    # runs in a separate job with the elevated permissions it needs.
+    permissions:
+      contents: read
+
+    needs:
+      - version
+      - build-ui
+
+    strategy:
+      matrix:
+        include:
+          # Apple macOS builds
+          - arch: amd64
+            run_on: macos-latest
+            os: darwin
+            target: x86_64-apple-darwin
+            extension: ""
+            flags: ""
+          - arch: arm64
+            run_on: macos-latest
+            os: darwin
+            target: aarch64-apple-darwin
+            extension: ""
+            flags: ""
+
+    steps: *build-app-steps
+
   publish-release-artifacts:
     name: Publish ${{ matrix.os }}-${{ matrix.arch }} release artifacts
     runs-on: ${{ matrix.run_on }}
@@ -270,6 +294,7 @@ jobs:
 
     needs:
       - build-app
+      - build-app-macos
 
     strategy:
       # One target's publishing problem must not cancel the other targets'
@@ -465,6 +490,7 @@ jobs:
     if: github.event_name == 'release'
     needs:
       - build-app
+      - build-app-macos
     steps:
       - name: Update Homebrew Tap
         uses: SierraSoftworks/actions-tap@v1
