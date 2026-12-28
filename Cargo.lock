@@ -6458,9 +6458,9 @@ dependencies = [
 
 [[package]]
 name = "yewi"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "10a77a914a91c91108674275e711aeec1a4925dd108d506fc9b9492f1e934e97"
+checksum = "dc25048a94e49018c1069ff87e468aa40a429a2fd72539af928a60dee8489694"
 dependencies = [
  "chrono",
  "grass",
@@ -6475,9 +6475,9 @@ dependencies = [
 
 [[package]]
 name = "yewi-fonts"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b48b52629ee425fed1b4afde2064e83d0379a5afe80802d5344446e2d83e5a4"
+checksum = "5214bf99621f9f25be5856c8cba40aa16370ce1b1eaa4ed13fab74c7b8837662"
 
 [[package]]
 name = "yoke"
