@@ -89,7 +89,7 @@ jobs:
           components: llvm-tools-preview
 
       - name: install protoc
-        uses: SierraSoftworks/setup-protoc@v3.0.3
+        uses: SierraSoftworks/setup-protoc@v3.0.4
         with:
           version: ${{ env.PROTOC_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -168,7 +168,7 @@ jobs:
 
     steps: &build-app-steps
       - name: install protoc
-        uses: SierraSoftworks/setup-protoc@v3.0.3
+        uses: SierraSoftworks/setup-protoc@v3.0.4
         with:
           version: ${{ env.PROTOC_VERSION }}
           repo-token: ${{ secrets.GITHUB_TOKEN }}
